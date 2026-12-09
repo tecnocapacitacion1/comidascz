@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#181715">
   <meta name="description" content="Menú de La Plancha Cruceña. Hamburguesas, combos y extras en Equipetrol, Santa Cruz de la Sierra.">
   <title>La Plancha Cruceña · Menú</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./iconos/app-192.png">
+  <script src="./instalar.js" defer></script>
   <style>
     :root {
       color-scheme: dark;
@@ -78,6 +81,9 @@
     .button:disabled { background: #3d3933; color: #c9bfb1; }
     .button.secondary { background: var(--panel-deep); border-color: var(--line); color: var(--text); }
     .button.secondary:hover:not(:disabled) { background: #352b24; border-color: var(--accent); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    #ayuda-instalar ol { margin: 0 0 16px; padding-inline-start: 23px; color: var(--text); line-height: 1.5; }
+    #ayuda-instalar li + li { margin-top: 6px; }
     .button.whatsapp { background: var(--green); color: #203214; }
     .button.whatsapp:hover { background: #d6ecc6; }
     .business-info {
@@ -277,7 +283,10 @@
         <p class="location">Equipetrol · Santa Cruz de la Sierra</p>
         <h1 id="titulo-principal">La Plancha <span>Cruceña</span></h1>
         <p id="subtitulo-portada">Hamburguesas, combos y extras.</p>
-        <a class="button" href="#menu">Ver el menú <span aria-hidden="true">↓</span></a>
+        <div class="hero-actions">
+          <a class="button" href="#menu">Ver el menú <span aria-hidden="true">↓</span></a>
+          <button class="button secondary" id="instalar-app" type="button" aria-haspopup="dialog" hidden>Instalar App</button>
+        </div>
       </div>
     </section>
     <ul class="business-info" aria-label="Horarios, entregas y pagos">
@@ -346,7 +355,7 @@
       <details id="configuracion">
         <summary>Cómo incorporar fotos al archivo y configurar WhatsApp</summary>
         <ol>
-          <li>Para usar una foto propia y conservar un solo archivo, convertí la imagen a una URL de datos. En el HTML, buscá <code>FOTOS_PROPIAS</code> y pegá esa URL dentro de las comillas del producto que quieras cambiar. La clave exacta aparece como <code>id</code> en el menú del código.</li>
+          <li>Para incrustar una foto propia en el HTML, convertí la imagen a una URL de datos. En el HTML, buscá <code>FOTOS_PROPIAS</code> y pegá esa URL dentro de las comillas del producto que quieras cambiar. La clave exacta aparece como <code>id</code> en el menú del código.</li>
           <li>Buscá <code>NUMERO_WHATSAPP</code> en el archivo y escribí el número con código de país dentro de las comillas, usando solo dígitos. Para Bolivia empieza por <code>591</code>. Si el campo queda vacío, el pedido y las consultas por WhatsApp se desactivan.</li>
         </ol>
       </details>
@@ -357,6 +366,13 @@
     <a class="button" id="mobile-cart" href="#carrito">Mi carrito <span class="count-pill" data-count>0</span></a>
     <button class="button secondary" data-consult type="button" aria-haspopup="dialog">Consultas</button>
   </div>
+
+  <dialog id="ayuda-instalar" aria-labelledby="instalar-titulo" aria-describedby="instalar-mensaje">
+    <h2 class="heading" id="instalar-titulo">Instalar App</h2>
+    <p id="instalar-mensaje"></p>
+    <ol id="instalar-pasos"></ol>
+    <form method="dialog"><button class="button secondary" type="submit" autofocus>Cerrar</button></form>
+  </dialog>
 
   <dialog id="consultas" aria-labelledby="consultas-titulo">
     <h2 class="heading" id="consultas-titulo">Consultas</h2>
@@ -497,7 +513,7 @@
     const NEGOCIO = 'La Plancha Cruceña';
     const DELIVERY = { precioCentavos: 1000, coberturaKm: 3 };
 
-    // Pegá aquí URLs de datos (data:image/...) de tus fotos para mantener el catálogo en un archivo.
+    // Pegá aquí URLs de datos (data:image/...) para incrustar tus fotos en el HTML.
     const FOTOS_PROPIAS = {
       portada: '',
       clasica: '',
